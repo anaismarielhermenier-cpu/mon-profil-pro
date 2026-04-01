@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeBags - Premium Designer Bags</title>
+    <meta name="description"
+        content="Discover the latest premium luxury bags from Goyard, Louis Vuitton, and Longchamp">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="#" class="text-2xl font-bold text-amber-700">LuxeBags</a>
+                </div>
+
+                <nav class="hidden md:flex space-x-8">
+                    <ul id="nav-list" class="flex space-x-8"></ul>
+                </nav>
+
+                <div class="flex items-center space-x-4">
+                    <button id="cart-btn" class="relative p-2 text-gray-600 hover:text-amber-700 transition-colors">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count"
+                            class="absolute -top-1 -right-1 bg-amber-700 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+                    </button>
+                    <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <ul id="mobile-nav-list" class="px-4 py-2 space-y-2"></ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-white py-12 md:py-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+                    Luxury Designer Bags
+                </h1>
+                <p class="text-lg md:text-xl text-gray-600 mb-8">
+                    Experience timeless elegance with our curated selection of premium designer bags from the world's
+                    most prestigious brands.
+                </p>
+                <a href="#products"
+                    class="inline-block bg-amber-700 text-white px-8 py-3 rounded-lg font-medium hover:bg-amber-800 transition-colors shadow-lg hover:shadow-xl">
+                    Shop Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Featured Designer Bags</h2>
+                <p class="text-gray-600">Choose from our selection of premium luxury bags</p>
+            </div>
+
+            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="features-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-bold mb-4">LuxeBags</h3>
+                    <p class="text-gray-400 max-w-sm">
+                        Your trusted destination for premium designer bags from Goyard, Louis Vuitton, and Longchamp.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul id="footer-links" class="space-y-2 text-gray-400"></ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-envelope mr-2"></i>support@luxebags.com</li>
+                        <li><i class="fas fa-phone mr-2"></i>1-800-LUXE-BAGS</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2024 LuxeBags. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast"
+        class="fixed bottom-4 right-4 bg-gray-900 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        Added to cart!
+    </div>
+
+    <script>
+        // Data Layer
+        const navigationItems = [
+            { "label": "Home", "href": "#" },
+            { "label": "Products", "href": "#products" },
+            { "label": "About", "href": "#" },
+            { "label": "Contact", "href": "#" }
+        ];
+
+        const products = [
+            {
+                "id": 1,
+                "name": "Louis Vuitton Speedy 30",
+                "price": 1250,
+                "image": "https://www.careofcarl.fr/bilder/artiklar/zoom/27176610_1.jpg?m=1718106699",
+                "alt": "Louis Vuitton Speedy 30 in Monogram Canvas",
+                "badge": "Best Seller",
+                "specs": ["Monogram Canvas", "Leather Handles", "Golden Hardware", "Iconic Design"]
+            },
+            {
+                "id": 2,
+                "name": "Goyard St. Louis PM",
+                "price": 1095,
+                "image": "https://luxbags.fr/cdn/shop/files/WeixinImage_20260312115844_21404_37.jpg?height=645&v=1774006004",
+                "alt": "Goyard St. Louis PM Tote",
+                "badge": "New Arrival",
+                "specs": ["Goyard Canvas", "Hand-painted", "Leather Handles", "Signature Style"]
+            },
+            {
+                "id": 3,
+                "name": "Longchamp Le Pliage",
+                "price": 595,
+                "image": "https://www.longchamp.com/dw/image/v2/BCVX_PRD/on/demandware.static/-/Sites-LC-master-catalog/default/dwb2cacbd3/images/DIS/L2605089001_0.png?sw=800&sh=800&sm=fit",
+                "alt": "Longchamp Le Pliage in Nylon",
+                "badge": "Great Value",
+                "specs": ["Nylon Fabric", "Foldable Design", "Leather Handles", "Lightweight"]
+            }
+        ];
+
+        const features = [
+            {
+                "icon": "fa-shipping-fast",
+                "title": "Free Shipping",
+                "description": "Free express shipping on all orders over $750"
+            },
+            {
+                "icon": "fa-shield-alt",
+                "title": "Authenticity Guaranteed",
+                "description": "100% authentic luxury bags with certificate of authenticity"
+            },
+            {
+                "icon": "fa-undo",
+                "title": "30-Day Returns",
+                "description": "Not satisfied? Return within 30 days for a full refund"
+            }
+        ];
+
+        const footerLinks = [
+            { "label": "Privacy Policy", "href": "#" },
+            { "label": "Terms of Service", "href": "#" },
+            { "label": "Support", "href": "#" },
+            { "label": "FAQ", "href": "#" }
+        ];
+
+        // State
+        let cartCount = 0;
+
+        // Render Functions
+        function renderNavItems(items) {
+            return items.map(item =>
+                "<li><a href=\"" + item.href + "\" class=\"text-gray-600 hover:text-amber-700 font-medium transition-colors\">" + item.label + "</a></li>"
+            ).join("");
+        }
+
+        function renderMobileNavItems(items) {
+            return items.map(item =>
+                "<li><a href=\"" + item.href + "\" class=\"block py-2 text-gray-600 hover:text-amber-700 font-medium\">" + item.label + "</a></li>"
+            ).join("");
+        }
+
+        function renderProducts(items) {
+            return items.map(product => {
+                const specsHtml = product.specs.map(spec =>
+                    "<li class=\"flex items-center text-sm text-gray-600\"><i class=\"fas fa-check text-green-500 mr-2 text-xs\"></i>" + spec + "</li>"
+                ).join("");
+
+                return "<div class=\"bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300\">" +
+                    "<div class=\"relative\">" +
+                    "<img src=\"" + product.image + "\" alt=\"" + product.alt + "\" class=\"w-full h-64 object-cover\" loading=\"lazy\">" +
+                    "<span class=\"absolute top-4 left-4 bg-amber-700 text-white text-xs font-bold px-3 py-1 rounded-full\">" + product.badge + "</span>" +
+                    "</div>" +
+                    "<div class=\"p-6\">" +
+                    "<h3 class=\"text-xl font-bold text-gray-900 mb-2\">" + product.name + "</h3>" +
+                    "<p class=\"text-2xl font-bold text-amber-700 mb-4\">$" + product.price + "</p>" +
+                    "<ul class=\"space-y-2 mb-6\">" + specsHtml + "</ul>" +
+                    "<button data-product-id=\"" + product.id + "\" class=\"add-to-cart-btn w-full bg-amber-700 text-white py-3 rounded-lg font-medium hover:bg-amber-800 transition-colors flex items-center justify-center gap-2\">" +
+                    "<i class=\"fas fa-shopping-bag\"></i> Add to Cart" +
+                    "</button>" +
+                    "</div>" +
+                    "</div>";
+            }).join("");
+        }
+
+        function renderFeatures(items) {
+            return items.map(feature =>
+                "<div class=\"text-center p-6\">" +
+                "<div class=\"w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4\">" +
+                "<i class=\"fas " + feature.icon + " text-2xl text-amber-700\"></i>" +
+                "</div>" +
+                "<h3 class=\"text-lg font-bold text-gray-900 mb-2\">" + feature.title + "</h3>" +
+                "<p class=\"text-gray-600\">" + feature.description + "</p>" +
+                "</div>"
+            ).join("");
+        }
+
+        function renderFooterLinks(items) {
+            return items.map(item =>
+                "<li><a href=\"" + item.href + "\" class=\"hover:text-white transition-colors\">" + item.label + "</a></li>"
+            ).join("");
+        }
+
+        // Initialize DOM
+        document.getElementById("nav-list").innerHTML = renderNavItems(navigationItems);
+        document.getElementById("mobile-nav-list").innerHTML = renderMobileNavItems(navigationItems);
+        document.getElementById("product-grid").innerHTML = renderProducts(products);
+        document.getElementById("features-grid").innerHTML = renderFeatures(features);
+        document.getElementById("footer-links").innerHTML = renderFooterLinks(footerLinks);
+
+        // Event Delegation
+        document.addEventListener("click", function (event) {
+            // Mobile menu toggle
+            if (event.target.closest("#mobile-menu-btn")) {
+                const mobileMenu = document.getElementById("mobile-menu");
+                mobileMenu.classList.toggle("hidden");
+            }
+
+            // Smooth scroll for anchor links
+            const link = event.target.closest("a[href^='#']");
+            if (link && !link.getAttribute("href") === "#") {
+                event.preventDefault();
+                const target = document.querySelector(link.getAttribute("href"));
+                if (target) {
+                    target.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            }
+
+            // Add to cart
+            const addBtn = event.target.closest(".add-to-cart-btn");
+            if (addBtn) {
+                cartCount++;
+                const cartCountEl = document.getElementById("cart-count");
+                cartCountEl.textContent = cartCount;
+                cartCountEl.classList.remove("hidden");
+
+                // Show toast
+                const toast = document.getElementById("toast");
+                toast.classList.remove("translate-y-20", "opacity-0");
+                setTimeout(() => {
+                    toast.classList.add("translate-y-20", "opacity-0");
+                }, 2000);
+            }
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener("click", function (event) {
+            const mobileMenu = document.getElementById("mobile-menu");
+            const menuBtn = document.getElementById("mobile-menu-btn");
+            if (!mobileMenu.contains(event.target) && !menuBtn.contains(event.target)) {
+                mobileMenu.classList.add("hidden");
+            }
+        });
+    </script>
+</body>
+
+</html>
